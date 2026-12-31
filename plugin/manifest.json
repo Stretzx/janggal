@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "coreVersion": "2026-10-28b",
+  "updated": "2026-12-31",
+  "source": "https://github.com/Stretzx/sxbooster (plugin/)",
+  "note": "Runtime shell scripts for SxBooster panel. Fetched over HTTPS; do not edit on device.",
+  "files": {
+    "_core.sh": {
+      "sha256": "07b367a8eb8588ff2d19480fb5ff23b21d931acaf6cd932cf83e344dfbb955ee",
+      "bytes": 40604
+    },
+    "all.sh": {
+      "sha256": "704ddaf6c1c1e398247ce7c01279bc0cf99849ec101bdd97df6e3e92215b602d",
+      "bytes": 149
+    },
+    "asus.sh": {
+      "sha256": "1dbe34c85957a645f02e46fa59a90609aebc23f289fc6add1e3419703325ffc8",
+      "bytes": 849
+    },
+    "blackshark.sh": {
+      "sha256": "69bb09a5704f76ddb0d5a5f50e793188182dae720b176277cc57a3bcd90447e7",
+      "bytes": 852
+    },
+    "google.sh": {
+      "sha256": "32683374345b0b8460db876714dbf87f420b63424b5a53752e0292689fbe9692",
+      "bytes": 845
+    },
+    "htc.sh": {
+      "sha256": "e5e1f6de1a693c4072e5122856ece7274924da68f50b6a225c271345b118fddf",
+      "bytes": 795
+    },
+    "huawei.sh": {
+      "sha256": "a54f58a807f146755efa854782efa35fa81f25c1e24e90337eb3eefe43da2028",
+      "bytes": 871
+    },
+    "infinix.sh": {
+      "sha256": "7215e4ee724e7b0212f424a54cbe14f10fb169a09a6d158b506574e11388e91f",
+      "bytes": 884
+    },
+    "lenovo.sh": {
+      "sha256": "96ad1f70f56e124b92bef5ebd5faba92487f24cd5406a098b3fccfec85c32803",
+      "bytes": 843
+    },
+    "lg.sh": {
+      "sha256": "5765655a1e4ed8fa84df9bee72e97303c6bda21bec25879842465c669ee4ee5b",
+      "bytes": 789
+    },
+    "meizu.sh": {
+      "sha256": "5a5a4a892eb0c9e1b03a455df5eb5f53b53ae501bfc761b9c1c662aa1b26c181",
+      "bytes": 837
+    },
+    "motorola.sh": {
+      "sha256": "8d4ab0367ad905543dfec43343d07d57be3bebf82e00495af81043ef300e364e",
+      "bytes": 851
+    },
+    "nothing.sh": {
+      "sha256": "9f00e3bfac648c2596744d7c47b71b082c4b8d39fb0b66067c1a57a959365ee0",
+      "bytes": 836
+    },
+    "nubia.sh": {
+      "sha256": "0eb35316d91c80ea07e11b719617654d32df0c11ad961fe66c6b392b61e8a231",
+      "bytes": 3611
+    },
+    "oppo.sh": {
+      "sha256": "33249aa96d3169353944b2dd55e6579161af9b740a296c9a913d4e0abe5b89c2",
+      "bytes": 897
+    },
+    "redmi.sh": {
+      "sha256": "6ea026d5a393d08c6f193fede24b4448ae3f0ac91037aa38e0866ec07130c5a5",
+      "bytes": 748
+    },
+    "samsung.sh": {
+      "sha256": "189c774382e4d8cfb19776e09b1ab1acebe9bcf90463dc6223a661b10be8ec5c",
+      "bytes": 961
+    },
+    "sony.sh": {
+      "sha256": "6be2f84f81bee6bb4085e952e53eb770e60c007330cd0dfbb300861d2404dc37",
+      "bytes": 837
+    },
+    "tcl.sh": {
+      "sha256": "1867439706fa32e743dda3df0547796ce1ae186220ec6c5ddf9046212493296e",
+      "bytes": 825
+    },
+    "vivo.sh": {
+      "sha256": "9f047405d5587af5540f11255537c090fc7cf344fd8e35f6c9d848d6b87b3b84",
+      "bytes": 825
+    },
+    "zte.sh": {
+      "sha256": "2a14d8df05ffcc6ccf52ad86bc8ed207ad2e41e9226afe6abc35375df28708ac",
+      "bytes": 795
+    }
+  }
+}
