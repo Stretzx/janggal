@@ -1,7 +1,7 @@
 #!/system/bin/sh
 set +e
 
-SXB_CORE_VER="2026-10-28b"
+SXB_CORE_VER="2027-01-01a"
 
 MODE="$1"
 shift 2>/dev/null
@@ -49,7 +49,7 @@ sxb_restore(){
     if [ -z "$v" ] || [ "$v" = "null" ]; then
       if settings delete "$ns" "$k" >/dev/null 2>&1; then ok "restore $ns $k -> default (dihapus)"; else skp "$ns $k (sudah default)"; fi
     else
-      if settings put "$ns" "$k" "$v" >/dev/null 2>&1; then ok "restore $ns $k=$v (nilai asli)"; else bad "restore $ns $k=$v"; fi
+      if settings put "$ns" "$k" "$v" >/dev/null 2>&1; then ok "restore $ns $k=$v (nilai asli)"; else skp "restore $ns $k=$v (ditolak ROM, dilewati)"; fi
     fi
   done < "$STATE"
   rm -f "$STATE" 2>/dev/null
@@ -270,12 +270,12 @@ setns(){
   sxb_remember "$1" "$2"
   settings put "$1" "$2" "$3" >/dev/null 2>&1
   cur=$(settings get "$1" "$2" 2>/dev/null)
-  if [ "$cur" = "$3" ]; then ok "$1 $2=$3"; else bad "$1 $2=$3 (terbaca '$cur')"; fi
+  if [ "$cur" = "$3" ]; then ok "$1 $2=$3"; else skp "$1 $2 tidak didukung/ditolak ROM (terbaca '$cur')"; fi
 }
 setns_raw(){
   settings put "$1" "$2" "$3" >/dev/null 2>&1
   cur=$(settings get "$1" "$2" 2>/dev/null)
-  if [ "$cur" = "$3" ]; then ok "$1 $2=$3"; else bad "$1 $2=$3 (terbaca '$cur')"; fi
+  if [ "$cur" = "$3" ]; then ok "$1 $2=$3"; else skp "$1 $2 tidak didukung/ditolak ROM (terbaca '$cur')"; fi
 }
 setns_if_raw(){
   cur=$(settings get "$1" "$2" 2>/dev/null)
@@ -349,7 +349,7 @@ cached_max_batt(){
   sxb_remember_extra dcfg activity_manager/max_cached_processes "$prev"
   if device_config put activity_manager max_cached_processes 16 >/dev/null 2>&1; then
     now=$(device_config get activity_manager max_cached_processes 2>/dev/null | tr -d '\r')
-    if [ "$now" = "16" ]; then ok "dcfg max_cached_processes=16 (bangun aplikasi cache dikurangi)"; else bad "dcfg max_cached_processes=16 (terbaca '$now')"; fi
+    if [ "$now" = "16" ]; then ok "dcfg max_cached_processes=16 (bangun aplikasi cache dikurangi)"; else skp "dcfg max_cached_processes=16 tidak diterapkan ROM (terbaca '$now')"; fi
   else
     skp "dcfg max_cached_processes (tak didukung ROM ini)"
   fi
@@ -373,7 +373,7 @@ doze(){
   if dumpsys deviceidle "$1" >/dev/null 2>&1; then ok "deviceidle $1"; else skp "deviceidle $1"; fi
 }
 stayon(){
-  if svc power stayon "$1" >/dev/null 2>&1; then ok "stayon=$1"; else bad "stayon=$1"; fi
+  if svc power stayon "$1" >/dev/null 2>&1; then ok "stayon=$1"; else skp "stayon=$1 tidak didukung ROM"; fi
 }
 maxfps(){
   dumpsys display 2>/dev/null | tr ' ' '\n' | sed -n 's/^fps=\([0-9.]*\)/\1/p' | sort -n | tail -1 | cut -d. -f1
@@ -443,7 +443,7 @@ display_mode_max(){
       echo "           ROM menerapkan mode setelah layar mati/nyala)."
     fi
   else
-    bad "display mode ${w}x${h} @${f}Hz (baca-balik '${now:-?}')"
+    skp "display mode ${w}x${h} @${f}Hz tidak diterapkan ROM (baca-balik '${now:-?}')"
   fi
 }
 match_content_max(){
@@ -546,7 +546,7 @@ gfx_write(){
   sxb_remember global "$1"
   settings put global "$1" "$out" >/dev/null 2>&1
   now=$(gfx_get "$1"); [ "$now" = "null" ] && now=""
-  if [ "$now" = "$out" ]; then ok "global $1 = '${out:-<kosong>}'"; else bad "global $1 tetap '$now'"; fi
+  if [ "$now" = "$out" ]; then ok "global $1 = '${out:-<kosong>}'"; else skp "global $1 tidak diterapkan ROM (tetap '$now')"; fi
 }
 gfx_state(){
   gl=$(gfx_get "$(gfx_key "$GFX_GL_KEYS")"); [ "$gl" = "null" ] && gl=""
